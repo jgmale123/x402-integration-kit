@@ -1,6 +1,6 @@
 {
   "name": "blockchainiq-x402-agentkit",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Coinbase AgentKit action provider for Blockchain IQ's x402 pay-per-call crypto data API (USDC on Base)",
   "main": "src/index.js",
   "scripts": {

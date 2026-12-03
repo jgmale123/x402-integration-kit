@@ -43,9 +43,9 @@ const actions = (s, options = {}, calls = []) => {
   return { list: acts.find((a) => a.name.endsWith("list_resources")), get: acts.find((a) => a.name.endsWith("get_resource")), all: acts };
 };
 
-test("four actions: the original two first, then list_resources and get_resource", async () => {
+test("six actions: the original two first, then list_resources, get_resource and the two signed-oracle actions", async () => {
   const { all } = actions(await testSigner());
-  assert.deepEqual(all.map((a) => a.name.replace("BlockchainIQActionProvider_", "")), ["get_market_brief", "get_event_risk", "list_resources", "get_resource"]);
+  assert.deepEqual(all.map((a) => a.name.replace("BlockchainIQActionProvider_", "")), ["get_market_brief", "get_event_risk", "list_resources", "get_resource", "get_signed_price", "verify_signed_report"]);
 });
 
 test("list_resources is free, signs nothing and lists well-formed resources only", async () => {

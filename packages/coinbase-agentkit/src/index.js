@@ -2,12 +2,24 @@ import { ActionProvider } from "@coinbase/agentkit";
 import { z } from "zod";
 import { createPayFetch, callBlockchainIQ, callResource, listResources, loadCatalog, DEFAULT_MAX_PER_CALL } from "./core.js";
 export * from "./core.js";
+import { ORACLE, verifyReport } from "./oracle.js";
+export * from "./oracle.js";
 
 export const ListSchema = z.object({}).describe("No input; returns the list of Blockchain IQ resources with prices");
 export const ResourceSchema = z.object({
   resource: z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/).describe("Resource id from list_resources, e.g. brief, event-risk, research, analyst-pack"),
   params: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])).optional()
     .describe("The resource's parameters by name, e.g. { coin: \"bitcoin\" } for research or { days: 30 } for event-risk"),
+}).strict();
+
+export const SignedPriceSchema = z.object({
+  symbol: z.string().regex(/^[A-Za-z0-9]{1,12}$/).describe("Token symbol on Base, e.g. cbBTC or WETH"),
+}).strict();
+export const VerifyReportSchema = z.object({
+  report: z.object({
+    feedId: z.string(), value: z.string(), decimals: z.number().int(), observedAt: z.string(), expiresAt: z.string(), metaHash: z.string(),
+  }).describe("The report object exactly as returned by get_signed_price"),
+  signature: z.string().describe("The 65-byte EIP-712 signature (0x...) returned with the report"),
 }).strict();
 
 export const BriefSchema = z.object({}).describe("No input; returns the Blockchain IQ market brief");
@@ -92,6 +104,44 @@ export class BlockchainIQActionProvider extends ActionProvider {
         invoke: (args) => runResource(args?.resource, args?.params),
       },
     ];
+    // Added by Blockchain IQ: the BIQ Signed Oracle (SOTO). Every report is checked before it is returned.
+    const readContract = typeof walletProvider?.readContract === "function" ? (a) => walletProvider.readContract(a) : undefined;
+    const oracle = [
+      {
+        name: "BlockchainIQActionProvider_get_signed_price",
+        description: `Buy one BIQ Price on Base (cbBTC or WETH) as a report signed by Blockchain IQ ($0.03 USDC on Base via x402, ${limit}). ` +
+          `The signature is checked against Blockchain IQ's pinned signer and, on Base mainnet, with BIQVerifier.isValid at ${ORACLE.verifier}; ` +
+          "the result says whether both checks passed. Pass report and signature to a contract that calls BIQVerifier. A value that fails Blockchain IQ's pre-signing checks is never signed or charged.",
+        schema: SignedPriceSchema,
+        invoke: async (args) => {
+          try {
+            const { data, settlement, price } = await callResource(pf, await catalog(), ORACLE.resource, { symbol: String(args?.symbol ?? "").toLowerCase() },
+              { maxPerCall: this.maxPerCall, budget: this.budget, fetchImpl: plainFetch });
+            if (settlement && this.onSettlement) this.onSettlement(settlement);
+            const checks = await verifyReport(data?.report, data?.signature, { readContract });
+            return JSON.stringify({
+              priceUsd: data.priceUsd, symbol: data.symbol, feed: data.feed, checks,
+              verified: checks.signerMatches && checks.onChainValid !== false && !checks.expired,
+              report: data.report, signature: data.signature, verifier: ORACLE.verifier, chainId: ORACLE.chainId,
+              digest: data.digest ?? null,
+              postQuantum: data.pq ? { scheme: data.pq.scheme, algorithms: data.pq.signatures?.map((s) => s.alg), keys: ORACLE.keysUrl } : null,
+              price, settlement,
+            });
+          } catch (e) {
+            return `Error getting a signed price from Blockchain IQ: ${e.message}`;
+          }
+        },
+      },
+      {
+        name: "BlockchainIQActionProvider_verify_signed_report",
+        description: `Free. Check a BIQ Signed Oracle report and signature: whether it was signed by Blockchain IQ's pinned signer, whether BIQVerifier.isValid accepts it on Base mainnet (${ORACLE.verifier}), and whether it has expired. Signs and pays nothing.`,
+        schema: VerifyReportSchema,
+        invoke: async (args) => {
+          try { return JSON.stringify(await verifyReport(args?.report, args?.signature, { readContract })); }
+          catch (e) { return `Error verifying the report: ${e.message}`; }
+        },
+      },
+    ];
     return [
       {
         name: "BlockchainIQActionProvider_get_market_brief",
@@ -106,6 +156,7 @@ export class BlockchainIQActionProvider extends ActionProvider {
         invoke: (args) => run("event-risk", { days: args?.days }),
       },
       ...added,
+      ...oracle,
     ];
   }
 }

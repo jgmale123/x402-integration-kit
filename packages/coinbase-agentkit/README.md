@@ -33,6 +33,12 @@ npm run get -- research coin=bitcoin  # one real paid call; key from AGENT_PRIVA
 
 `npm run get` pays at most `BIQ_MAX_PRICE_USD` (default `0.05`).
 
+## Signed prices for contracts (version 1.2.0)
+
+1. `BlockchainIQActionProvider_get_signed_price` buys one BIQ Price on Base (cbBTC or WETH) for $0.03 as a report signed by Blockchain IQ (EIP-712). Before returning it, the action checks that the signature comes from Blockchain IQ's pinned signer `0x92AACe6225d11efCa7eCc47e247C588C8B4Ef681` and, when the wallet provider can read contracts, that `BIQVerifier.isValid` accepts it on Base mainnet (`0x1ab62916a7978d7d700930bc9176533ce16bd330`). The result has `verified: true` only when both pass and the report has not expired.
+2. `BlockchainIQActionProvider_verify_signed_report` is free: it checks a report and signature the agent already holds.
+3. Each report also carries ML-DSA-65 and SLH-DSA post-quantum co-signatures; public keys at https://www.blockchainiq.co/api/x402/v1/oracle/keys and a signed daily log at https://www.blockchainiq.co/api/x402/v1/oracle/log/YYYY-MM-DD.
+
 ## Install
 
 Requires Node 20 or newer. In this folder:

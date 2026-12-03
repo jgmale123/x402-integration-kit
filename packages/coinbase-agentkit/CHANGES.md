@@ -21,3 +21,11 @@ These changes do alter files under `src/`. Each is marked in the code with "Adde
 6. `README.md`, `TESTS.md`, `package.json` (version 1.1.0, scripts).
 
 Not verified: whether the published 1.0.0 paid correctly against a two-rail quote. It registered the Base scheme only; no paid call was made with it on or after 11/24/2026.
+
+## Version 1.2.0 (12/03/2026): BIQ Signed Oracle (SOTO)
+
+Marked in the code with "Added by Blockchain IQ".
+
+1. `src/oracle.js` (new): the verifier address, chain and Blockchain IQ's signer address are pinned; `verifyReport` recovers the EIP-712 signer locally and, when the wallet provider can read contracts, calls `BIQVerifier.isValid` on Base mainnet. It never signs, pays or sends a transaction.
+2. `src/index.js`: two actions added after the existing four. `get_signed_price` buys one BIQ Price ($0.03) through the existing paid path and limits, then checks the report before returning it. `verify_signed_report` is free and checks a report the agent already holds.
+3. `test/oracle.test.js` (new): uses a real report bought on 12/03/2026; one live read-only test against Base mainnet runs with `BIQ_LIVE=1`. One line of `test/catalog.test.js` changed for the new action count. 23 tests pass.
