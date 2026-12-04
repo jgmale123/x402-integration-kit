@@ -4,6 +4,7 @@ import { BriefError } from './policy.js';
 export { createBlockchainIqClient, createBriefClient } from './client.js';
 export { createSdkPaymentAdapter, toRpcTypedData } from './sdk-payment.js';
 export { POLICY, BriefError } from './policy.js';
+export { createBlockchainIqOraclePlugin, baseReader, SIGNED_PRICE_ACTION, VERIFY_REPORT_ACTION, ORACLE, verifyReport } from './oracle-plugin.js';
 export const ACTION_NAME = 'BLOCKCHAINIQ_MARKET_BRIEF';
 const clients = new WeakMap();
 const isUuid = value => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
@@ -94,3 +95,10 @@ export function getPluginBudget(plugin) {
   if (!client) throw new BriefError('UNKNOWN_PLUGIN');
   return client.getBudget();
 }
+
+// Added by Blockchain IQ: default export for `elizaos plugins add`. Without operator configuration it offers only the
+// free BLOCKCHAINIQ_VERIFY_REPORT action; paid actions need createBlockchainIqOraclePlugin / createBlockchainIqCatalogPlugin
+// with allowPayment, ownerEntityId, a payment adapter and a private consumer.
+import { createBlockchainIqOraclePlugin as _oracle } from './oracle-plugin.js';
+const defaultPlugin = _oracle();
+export default defaultPlugin;

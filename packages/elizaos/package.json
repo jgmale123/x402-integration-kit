@@ -1,9 +1,8 @@
 {
-  "name": "@promarty/plugin-blockchainiq",
-  "version": "0.2.0",
-  "private": true,
+  "name": "plugin-blockchainiq",
+  "version": "0.3.0",
   "type": "module",
-  "description": "Guarded ElizaOS action plugins for the Blockchain IQ x402 API: the market brief, or any resource in the live catalogue within operator-set limits.",
+  "description": "ElizaOS plugin for Blockchain IQ: the BIQ Signed Oracle (signed Base prices verifiable on-chain) and the Blockchain IQ x402 data catalogue, with operator-set spending limits. USDC on Base.",
   "exports": {
     ".": "./src/index.js",
     "./payment": "./src/sdk-payment.js"
@@ -50,5 +49,30 @@
     "@x402/evm": "2.28.0",
     "@x402/fetch": "2.28.0",
     "viem": "2.57.11"
+  },
+  "author": "Blockchain IQ (GJL Digital Investments, LLC)",
+  "contributors": [
+    "promarty (original plugin, MIT)"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "elizaos-plugin",
+    "eliza-plugin",
+    "elizaos",
+    "x402",
+    "oracle",
+    "base",
+    "blockchain-iq"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jgmale123/x402-integration-kit.git",
+    "directory": "packages/elizaos"
+  },
+  "homepage": "https://www.blockchainiq.co/integrations",
+  "main": "./src/index.js",
+  "agentConfig": {
+    "pluginType": "elizaos:plugin:1.0.0",
+    "pluginParameters": {}
   }
 }

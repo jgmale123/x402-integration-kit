@@ -24,3 +24,12 @@ These changes do alter upstream files. Each is marked in the code with "Changed 
 5. `scripts/get.js` (new) and the npm scripts `get` and `catalog`.
 6. `test/catalog-plugin.test.js` (new). 76 tests pass in total.
 7. `README.md`, `TESTS.md`, `package.json` (version 0.2.0, description, scripts).
+
+## Version 0.3.0 (12/03/2026): BIQ Signed Oracle (SOTO), published to npm as `plugin-blockchainiq`
+
+Marked in the code with "Added by Blockchain IQ".
+
+1. `src/oracle.js` and `src/oracle-plugin.js` (new): `createBlockchainIqOraclePlugin` with `BLOCKCHAINIQ_SIGNED_PRICE` (owner-only, $0.03; checks the pinned signer and BIQVerifier.isValid on Base mainnet before the private consumer gets the report; the ActionResult carries only the checks and the receipt) and `BLOCKCHAINIQ_VERIFY_REPORT` (free, read-only).
+2. `src/index.js`: exports the oracle plugin, and a default export (the oracle plugin without payment, so only the free verify action is active) for `elizaos plugins add`.
+3. `package.json`: renamed from `@promarty/plugin-blockchainiq` (private) to `plugin-blockchainiq` 0.3.0 for npm; original author credited in `contributors`.
+4. `test/oracle-plugin.test.js` (new): 7 tests with a real report bought on 12/03/2026; the live read runs with `BIQ_LIVE=1`. 83 tests pass.
