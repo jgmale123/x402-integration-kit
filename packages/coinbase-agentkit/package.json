@@ -1,7 +1,7 @@
 {
   "name": "blockchainiq-x402-agentkit",
   "version": "1.2.0",
-  "description": "Coinbase AgentKit action provider for Blockchain IQ's x402 pay-per-call crypto data API (USDC on Base)",
+  "description": "Coinbase AgentKit action provider for Blockchain IQ: x402 pay-per-call crypto data and the BIQ Signed Oracle (signed Base prices verifiable on-chain), USDC on Base",
   "main": "src/index.js",
   "scripts": {
     "test": "node --test test/*.test.js",
@@ -9,7 +9,7 @@
     "catalog": "node examples/get-resource.js --list",
     "get": "node examples/get-resource.js"
   },
-  "author": "Astra Trading Co",
+  "author": "Blockchain IQ (GJL Digital Investments, LLC)",
   "license": "MIT",
   "type": "module",
   "dependencies": {
@@ -23,6 +23,31 @@
     "node": ">=20"
   },
   "repository": {
-    "url": "https://github.com/astratc/blockchainiq-x402-agentkit"
-  }
+    "type": "git",
+    "url": "git+https://github.com/jgmale123/x402-integration-kit.git",
+    "directory": "packages/coinbase-agentkit"
+  },
+  "contributors": [
+    "Astra Trading Co (original action provider, MIT)"
+  ],
+  "homepage": "https://www.blockchainiq.co/integrations",
+  "keywords": [
+    "agentkit",
+    "coinbase",
+    "x402",
+    "oracle",
+    "base",
+    "usdc",
+    "blockchain-iq",
+    "crypto-data"
+  ],
+  "files": [
+    "src/",
+    "examples/",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md",
+    "CHANGES.md",
+    "UPSTREAM-README.md"
+  ]
 }
