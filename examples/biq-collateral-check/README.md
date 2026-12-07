@@ -16,6 +16,7 @@ Market data and analysis, not investment advice. MIT licence. Provided as is, as
 | Network | Contract | Address |
 | --- | --- | --- |
 | Base mainnet | BIQVerifier (use this when you deploy) | `0x1ab62916a7978d7d700930bc9176533ce16bd330` |
+| Base mainnet | BIQCollateralCheck reference deployment (cbBTC, 8 decimals, maxAge 26 h, 70% LTV) | [`0x5f7eaa03b13b8ce9331796c3b0ae7f4a2d99f47f`](https://basescan.org/address/0x5f7eaa03b13b8ce9331796c3b0ae7f4a2d99f47f) (source verified on [Sourcify](https://repo.sourcify.dev/8453/0x5f7eaa03b13b8ce9331796c3b0ae7f4a2d99f47f)) |
 | Base Sepolia | BIQVerifier (testnet) | `0x748856b53370e7bf83931853029d32d84b06c42b` |
 | Base Sepolia | BIQCollateralCheck demo (cbBTC, 8 decimals, maxAge 26 h, 70% LTV) | [`0x0c7263571a2494ba67fff881ffa8c14e0ff1771f`](https://base-sepolia.blockscout.com/address/0x0c7263571a2494ba67fff881ffa8c14e0ff1771f?tab=contract) (source verified) |
 
@@ -41,7 +42,7 @@ maxLtvBps          7000
 
 ## Tested
 
-Seven tests in Blockchain IQ's oracle repository (Hardhat, on a local chain): the two cases above, a report for another feed, a tampered price, an unregistered key, a price older than `maxAge`, 18-decimal collateral (WETH) and bad constructor values. On Base Sepolia the deployed demo returned the same results with a report signed by the live testnet oracle key (12/04/2026).
+Seven tests in Blockchain IQ's oracle repository (Hardhat, on a local chain): the two cases above, a report for another feed, a tampered price, an unregistered key, a price older than `maxAge`, 18-decimal collateral (WETH) and bad constructor values. On Base Sepolia the deployed demo returned the same results with a report signed by the live testnet oracle key (12/04/2026). The Base mainnet reference deployment (12/07/2026) reads the live BIQVerifier and refuses a report signed by an unknown key.
 
 Public keys and post-quantum co-signatures: https://www.blockchainiq.co/api/x402/v1/oracle/keys. Daily signed log: https://www.blockchainiq.co/api/x402/v1/oracle/log/YYYY-MM-DD.
 
