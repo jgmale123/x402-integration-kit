@@ -16,9 +16,11 @@ Market data and analysis, not investment advice. MIT licence. Provided as is, as
 | Network | Contract | Address |
 | --- | --- | --- |
 | Base mainnet | BIQVerifier (use this when you deploy) | `0x1ab62916a7978d7d700930bc9176533ce16bd330` |
-| Base mainnet | BIQCollateralCheck reference deployment (cbBTC, 8 decimals, maxAge 26 h, 70% LTV) | [`0x5f7eaa03b13b8ce9331796c3b0ae7f4a2d99f47f`](https://basescan.org/address/0x5f7eaa03b13b8ce9331796c3b0ae7f4a2d99f47f) (source verified on [Sourcify](https://repo.sourcify.dev/8453/0x5f7eaa03b13b8ce9331796c3b0ae7f4a2d99f47f)) |
+| Base mainnet | BIQCollateralCheck reference deployment v2 (cbBTC, 8 decimals, maxAge 26 h, 70% LTV; LTV rounded up, 12/20/2026) | [`0xc406b49f7cd2ab578e5def54ce3f877057e3d933`](https://basescan.org/address/0xc406b49f7cd2ab578e5def54ce3f877057e3d933) (source verified on [Sourcify](https://repo.sourcify.dev/8453/0xc406b49f7cd2ab578e5def54ce3f877057e3d933)) |
+| Base mainnet | BIQCollateralCheck v1, superseded (rounded the LTV down, so a debt a fraction above the limit could read healthy) | [`0x5f7eaa03b13b8ce9331796c3b0ae7f4a2d99f47f`](https://basescan.org/address/0x5f7eaa03b13b8ce9331796c3b0ae7f4a2d99f47f) |
 | Base Sepolia | BIQVerifier (testnet) | `0x748856b53370e7bf83931853029d32d84b06c42b` |
-| Base Sepolia | BIQCollateralCheck demo (cbBTC, 8 decimals, maxAge 26 h, 70% LTV) | [`0x0c7263571a2494ba67fff881ffa8c14e0ff1771f`](https://base-sepolia.blockscout.com/address/0x0c7263571a2494ba67fff881ffa8c14e0ff1771f?tab=contract) (source verified) |
+| Base Sepolia | BIQCollateralCheck demo v2 (LTV rounded up) | [`0x4ac20cc85ccb0c99c319dece32e38b124d926a10`](https://sepolia.basescan.org/address/0x4ac20cc85ccb0c99c319dece32e38b124d926a10) |
+| Base Sepolia | BIQCollateralCheck demo v1, superseded | [`0x0c7263571a2494ba67fff881ffa8c14e0ff1771f`](https://base-sepolia.blockscout.com/address/0x0c7263571a2494ba67fff881ffa8c14e0ff1771f?tab=contract) (source verified) |
 
 Feed ids are `keccak256` of the feed name: `BIQ_PRICE_BASE:cbBTC/USD` and `BIQ_PRICE_BASE:WETH/USD`. Prices have 8 decimals.
 

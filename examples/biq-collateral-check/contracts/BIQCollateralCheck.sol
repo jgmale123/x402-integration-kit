@@ -29,7 +29,7 @@ contract BIQCollateralCheck {
     struct Result {
         uint256 collateralUsd6; // collateral value in USD with 6 decimals (USDC units)
         uint256 maxDebtUsd6; // largest debt the limit allows, USD with 6 decimals
-        uint256 ltvBps; // debt / collateral value, basis points (type(uint256).max when the collateral is worth 0)
+        uint256 ltvBps; // debt / collateral value, basis points, rounded up (type(uint256).max when the collateral is worth 0)
         bool healthy; // ltvBps <= maxLtvBps
         uint64 observedAt; // when the price was observed
         address signer; // the Blockchain IQ key that signed it
@@ -65,7 +65,12 @@ contract BIQCollateralCheck {
         uint256 product = collateralAmount * uint256(r.value);
         out.collateralUsd6 = scaledDown >= 6 ? product / (10 ** (scaledDown - 6)) : product * (10 ** (6 - scaledDown));
         out.maxDebtUsd6 = (out.collateralUsd6 * maxLtvBps) / 10_000;
-        out.ltvBps = out.collateralUsd6 == 0 ? type(uint256).max : (debtUsd6 * 10_000) / out.collateralUsd6;
+        // Rounded UP (ceiling division), so the reported ratio never understates the true one and `healthy`
+        // agrees exactly with `maxDebtUsd6`: healthy <=> debtUsd6 <= maxDebtUsd6. Floor division let a debt up to
+        // collateralUsd6 / 10_000 above maxDebtUsd6 still read healthy (SINCOR VENOM review F-1, 12/10/2026).
+        out.ltvBps = out.collateralUsd6 == 0
+            ? type(uint256).max
+            : (debtUsd6 * 10_000 + out.collateralUsd6 - 1) / out.collateralUsd6;
         out.healthy = out.ltvBps <= maxLtvBps;
         out.observedAt = r.observedAt;
     }
