@@ -13,7 +13,7 @@ export const ResourceSchema = z.object({
 }).strict();
 
 export const SignedPriceSchema = z.object({
-  symbol: z.string().regex(/^[A-Za-z0-9]{1,12}$/).describe("Token symbol on Base, e.g. cbBTC or WETH"),
+  symbol: z.string().regex(/^[A-Za-z0-9]{1,12}$/).describe("Coin symbol, e.g. ETH, BTC, SOL or XRP (latest price). WETH and cbBTC return a once-a-day price read from pools on Base."),
 }).strict();
 export const VerifyReportSchema = z.object({
   report: z.object({
@@ -109,7 +109,7 @@ export class BlockchainIQActionProvider extends ActionProvider {
     const oracle = [
       {
         name: "BlockchainIQActionProvider_get_signed_price",
-        description: `Buy one BIQ Price on Base (cbBTC or WETH) as a report signed by Blockchain IQ ($0.03 USDC on Base via x402, ${limit}). ` +
+        description: `Buy the latest BIQ Price for a coin (for example ETH, BTC, SOL or XRP), signed by Blockchain IQ at the moment of purchase ($0.03 USDC on Base via x402, ${limit}). WETH and cbBTC return a once-a-day price read from pools on Base. ` +
           `The signature is checked against Blockchain IQ's pinned signer and, on Base mainnet, with BIQVerifier.isValid at ${ORACLE.verifier}; ` +
           "the result says whether both checks passed. Pass report and signature to a contract that calls BIQVerifier. A value that fails Blockchain IQ's pre-signing checks is never signed or charged.",
         schema: SignedPriceSchema,

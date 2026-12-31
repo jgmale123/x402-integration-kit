@@ -29,3 +29,7 @@ Marked in the code with "Added by Blockchain IQ".
 1. `src/oracle.js` (new): the verifier address, chain and Blockchain IQ's signer address are pinned; `verifyReport` recovers the EIP-712 signer locally and, when the wallet provider can read contracts, calls `BIQVerifier.isValid` on Base mainnet. It never signs, pays or sends a transaction.
 2. `src/index.js`: two actions added after the existing four. `get_signed_price` buys one BIQ Price ($0.03) through the existing paid path and limits, then checks the report before returning it. `verify_signed_report` is free and checks a report the agent already holds.
 3. `test/oracle.test.js` (new): uses a real report bought on 12/03/2026; one live read-only test against Base mainnet runs with `BIQ_LIVE=1`. One line of `test/catalog.test.js` changed for the new action count. 23 tests pass.
+
+## Version 1.2.1 (12/31/2026): latest signed price
+
+Text only; no change to how the package buys or checks a report. Since 12/30/2026 the API signs the latest BIQ Price for most coins (feed `BIQ_PRICE:{SYMBOL}/USD`, valid 2 hours). WETH and cbBTC keep their daily feeds (`BIQ_PRICE_BASE:{SYMBOL}/USD`, valid 36 hours). The action descriptions and package text now say so.

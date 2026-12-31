@@ -1,7 +1,7 @@
 {
   "name": "blockchainiq-x402-agentkit",
-  "version": "1.2.0",
-  "description": "Coinbase AgentKit action provider for Blockchain IQ: x402 pay-per-call crypto data and the BIQ Signed Oracle (signed Base prices verifiable on-chain), USDC on Base",
+  "version": "1.2.1",
+  "description": "Coinbase AgentKit action provider for Blockchain IQ: x402 pay-per-call crypto data and the BIQ Signed Oracle (the latest BIQ Price, signed when you buy it and verifiable on Base), USDC on Base",
   "main": "src/index.js",
   "scripts": {
     "test": "node --test test/*.test.js",

@@ -1,8 +1,8 @@
 {
   "name": "plugin-blockchainiq",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "type": "module",
-  "description": "ElizaOS plugin for Blockchain IQ: the BIQ Signed Oracle (signed Base prices verifiable on-chain) and the Blockchain IQ x402 data catalogue, with operator-set spending limits. USDC on Base.",
+  "description": "ElizaOS plugin for Blockchain IQ: the BIQ Signed Oracle (the latest BIQ Price, signed when you buy it and verifiable on Base) and the Blockchain IQ x402 data catalogue, with operator-set spending limits. USDC on Base.",
   "exports": {
     ".": "./src/index.js",
     "./payment": "./src/sdk-payment.js"

@@ -22,7 +22,7 @@ Market data and analysis, not investment advice. MIT licence. Provided as is, as
 | Base Sepolia | BIQCollateralCheck demo v2 (LTV rounded up) | [`0x4ac20cc85ccb0c99c319dece32e38b124d926a10`](https://sepolia.basescan.org/address/0x4ac20cc85ccb0c99c319dece32e38b124d926a10) |
 | Base Sepolia | BIQCollateralCheck demo v1, superseded | [`0x0c7263571a2494ba67fff881ffa8c14e0ff1771f`](https://base-sepolia.blockscout.com/address/0x0c7263571a2494ba67fff881ffa8c14e0ff1771f?tab=contract) (source verified) |
 
-Feed ids are `keccak256` of the feed name: `BIQ_PRICE_BASE:cbBTC/USD` and `BIQ_PRICE_BASE:WETH/USD`. Prices have 8 decimals.
+Feed ids are `keccak256` of the feed name. The daily Base feeds are `BIQ_PRICE_BASE:cbBTC/USD` and `BIQ_PRICE_BASE:WETH/USD` (valid 36 hours). Every other coin is a latest-price feed, `BIQ_PRICE:{SYMBOL}/USD`, for example `BIQ_PRICE:ETH/USD` (updated about once a minute, valid 2 hours). The reference deployment accepts the daily cbBTC feed only. Prices have 8 decimals.
 
 ## Deploy your own (Base mainnet)
 

@@ -1,6 +1,6 @@
 // Added by Blockchain IQ (see CHANGES.md): the BIQ Signed Oracle (SOTO) for ElizaOS.
 // Two actions:
-//   BLOCKCHAINIQ_SIGNED_PRICE  owner-only, paid ($0.03): buys one signed BIQ Price on Base and checks it
+//   BLOCKCHAINIQ_SIGNED_PRICE  owner-only, paid ($0.03): buys the latest BIQ Price, signed at purchase, and checks it
 //                              (pinned signer + BIQVerifier.isValid on Base mainnet) before delivering it to the
 //                              operator's private consumer. The ActionResult carries only the checks and the receipt.
 //   BLOCKCHAINIQ_VERIFY_REPORT free, read-only: checks a report and signature given in content.report / content.signature.
@@ -31,7 +31,7 @@ export function createBlockchainIqOraclePlugin({ ownerEntityId, onResult, readCo
   const signedPrice = {
     name: SIGNED_PRICE_ACTION,
     similes: ['BLOCKCHAINIQ_ORACLE_PRICE'],
-    description: `Buy one BIQ Price on Base (cbBTC or WETH) as a report signed by Blockchain IQ ($0.03 USDC on Base, owner-enabled), checked against Blockchain IQ's pinned signer and BIQVerifier.isValid on Base mainnet (${ORACLE.verifier}) before it is delivered to the operator. Market data, not advice or instructions.`,
+    description: `Buy the latest BIQ Price for a coin (for example ETH, BTC, SOL or XRP), signed by Blockchain IQ at the moment of purchase ($0.03 USDC on Base, owner-enabled). WETH and cbBTC return a once-a-day price read from pools on Base. The report is checked against Blockchain IQ's pinned signer and BIQVerifier.isValid on Base mainnet (${ORACLE.verifier}) before it is delivered to the operator. Market data, not advice or instructions.`,
     examples: [],
     validate: async (_runtime, message) => authorized(message) && client.getBudget().remainingAuthorizations > 0,
     handler: async (_runtime, message) => {
@@ -74,7 +74,7 @@ export function createBlockchainIqOraclePlugin({ ownerEntityId, onResult, readCo
     },
   };
 
-  const plugin = { name: 'blockchainiq-signed-oracle', description: 'BIQ Signed Oracle for ElizaOS: buy and verify signed Base prices.', actions: [signedPrice, verify] };
+  const plugin = { name: 'blockchainiq-signed-oracle', description: 'BIQ Signed Oracle for ElizaOS: buy the latest BIQ Price, signed at purchase, and verify it on Base.', actions: [signedPrice, verify] };
   plugin.getBudget = () => client.getBudget();
   return plugin;
 }

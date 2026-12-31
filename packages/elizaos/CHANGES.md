@@ -33,3 +33,7 @@ Marked in the code with "Added by Blockchain IQ".
 2. `src/index.js`: exports the oracle plugin, and a default export (the oracle plugin without payment, so only the free verify action is active) for `elizaos plugins add`.
 3. `package.json`: renamed from `@promarty/plugin-blockchainiq` (private) to `plugin-blockchainiq` 0.3.0 for npm; original author credited in `contributors`.
 4. `test/oracle-plugin.test.js` (new): 7 tests with a real report bought on 12/03/2026; the live read runs with `BIQ_LIVE=1`. 83 tests pass.
+
+## Version 0.3.1 (12/31/2026): latest signed price
+
+Text only; no change to how the package buys or checks a report. Since 12/30/2026 the API signs the latest BIQ Price for most coins (feed `BIQ_PRICE:{SYMBOL}/USD`, valid 2 hours). WETH and cbBTC keep their daily feeds (`BIQ_PRICE_BASE:{SYMBOL}/USD`, valid 36 hours). The action descriptions and package text now say so.
